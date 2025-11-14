@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secret Level: Me</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        background: url("naruto.avif") no-repeat center center/cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* PARTICLES */
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.5;
+        pointer-events: none;
+        animation: float 8s linear infinite;
+        background: #ff00ff;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.5;
+        }
+        50% {
+          transform: translateY(-40px) translateX(30px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.5;
+        }
+      }
+
+      .container {
+        max-width: 600px;
+        background: rgba(0, 0, 0, 0.65);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff40;
+        animation: fadeIn 1.5s ease forwards;
+        position: relative;
+        z-index: 1;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      p {
+        font-size: 17px;
+        line-height: 1.6;
+        text-shadow: 0 0 8px #ff00ff;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 14px 28px;
+        background: linear-gradient(45deg, #ff00ff, #cc00cc);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 17px;
+        cursor: pointer;
+        box-shadow: 0 0 15px #ff00ff, 0 0 30px #cc00cc40;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      button:hover {
+        background: linear-gradient(45deg, #cc00cc, #ff00ff);
+        box-shadow: 0 0 25px #ff00ff, 0 0 50px #cc00cc80;
+        transform: scale(1.05);
+      }
+
+      footer {
+        margin-top: 20px;
+        opacity: 0.7;
+        font-size: 14px;
+        text-shadow: 0 0 5px #ff00ff;
+      }
+
+      @media (max-width: 500px) {
+        .container {
+          padding: 20px;
+        }
+        p {
+          font-size: 15px;
+        }
+        button {
+          padding: 12px 22px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PARTICLES -->
+    <script>
+      const numParticles = 40;
+      for (let i = 0; i < numParticles; i++) {
+        const particle = document.createElement("div");
+        particle.classList.add("particle");
+        particle.style.width = particle.style.height =
+          Math.random() * 6 + 4 + "px";
+        particle.style.top = Math.random() * 100 + "vh";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.animationDuration = Math.random() * 6 + 6 + "s";
+        document.body.appendChild(particle);
+      }
+    </script>
+
+    <div class="container">
+      <p>
+        Hi, so I made this just for you. I wanted to show you my website but it
+        is a mess. And my inner voice told me:
+        <em
+          >“Why not cook up something quick that won’t bore him before he gets
+          to the footer?”</em
+        >
+        <br /><br />
+        See this button below? If you click it, you might get a clue to your
+        quest of discovering if I'm a nerd. Or maybe… it is a cyber attack risk.
+        How daring can you get?
+      </p>
+
+      <button onclick="location.href='poem.html'">Click Me</button>
+
+      <footer>made by Bree02</footer>
+    </div>
+  </body>
+</html>

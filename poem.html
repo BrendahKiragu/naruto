@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Poem</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+        background: #0b0b12;
+        position: relative;
+      }
+
+      /* HEADER */
+      header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(11, 11, 18, 0.85);
+        padding: 10px 0;
+        z-index: 3;
+        box-shadow: 0 0 20px #ff00ff70;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #ff00ff;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 0 10px #ff00ff;
+        transition: transform 0.2s ease;
+      }
+
+      button:hover {
+        background: #cc00cc;
+        transform: scale(1.05);
+      }
+
+      header audio {
+        margin-top: 5px;
+        width: 250px;
+        outline: none;
+      }
+
+      /* PARTICLES */
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.6;
+        pointer-events: none;
+        animation: floatParticles linear infinite;
+      }
+
+      @keyframes floatParticles {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(-30px) translateX(20px);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.6;
+        }
+      }
+
+      /* CONTAINER / CARDS */
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        padding: 120px 15px 40px; /* space for fixed header */
+        max-width: 1100px;
+        margin: auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card {
+        width: clamp(240px, 45vw, 280px);
+        background: rgba(255, 0, 255, 0.12);
+        border: 2px solid #ff00ff40;
+        border-radius: 12px;
+        box-shadow: 0 0 20px #ff00ff70;
+        overflow: hidden;
+        animation: float 6s ease-in-out infinite;
+        animation-delay: var(--delay);
+        transform: rotate(var(--tilt));
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px #ff00ff;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(var(--tilt));
+        }
+        50% {
+          transform: translateY(-10px) rotate(calc(var(--tilt) + 2deg));
+        }
+        100% {
+          transform: translateY(0) rotate(var(--tilt));
+        }
+      }
+
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .text {
+        padding: 15px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+        opacity: 0.7;
+        position: relative;
+        z-index: 1;
+        background: rgba(11, 11, 18, 0.5);
+      }
+
+      /* MOBILE */
+      @media (max-width: 500px) {
+        .text {
+          font-size: 14px;
+        }
+        .card {
+          animation-duration: 7s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="btn-group">
+        <button onclick="window.location.href='index.html'">Home</button>
+      </div>
+      <audio
+        id="bgMusic"
+        src="Far across the sea vinland x ethereal.mp3"
+        controls
+        autoplay
+        loop
+      ></audio>
+    </header>
+
+    <div class="container">
+      <!-- Cards here: Hinata, Itachi, Kakashi, Tanjiro, Shinobu, Tohru Honda, Levi, Gojo -->
+      <div class="card" style="--tilt: -4deg; --delay: 0s">
+        <img src="p1.jpg" />
+        <div class="text">
+          I'm not the loud kind,<br />
+          Not the wild kind,<br />
+          I never attended a party in campus.
+        </div>
+      </div>
+      <div class="card" style="--tilt: 3deg; --delay: 0.5s">
+        <img src="p3.jpg" />
+        <div class="text">
+          I think quietly.<br />
+          And feel loudly.<br />
+          I may come off as reserved —<br />
+          but once comfortable…
+        </div>
+      </div>
+      <div class="card" style="--tilt: -6deg; --delay: 1s">
+        <img src="p4.jpg" />
+        <div class="text">
+          You might be tempted to buy<br />
+          noise-blocking muffs.<br />
+          In the ranks of introverts,<br />
+          I carry a top rank.
+        </div>
+      </div>
+      <div class="card" style="--tilt: 5deg; --delay: 1.3s">
+        <img src="p7.jpg" />
+        <div class="text">
+          I find peace in nature.<br />
+          I love taking walks,<br />
+          sitting by a river just to watch<br />
+          the water flowing.
+        </div>
+      </div>
+      <div class="card" style="--tilt: -5deg; --delay: 1.7s">
+        <img src="p1.jpg" />
+        <div class="text">
+          I chase butterflies<br />
+          when no one is watching.<br />
+          And whisper “you're pretty”<br />
+          to flowers.
+        </div>
+      </div>
+      <div class="card" style="--tilt: 4deg; --delay: 2s">
+        <img src="p3.jpg" />
+        <div class="text">
+          I cry at sad movie scenes.<br />
+          I get calm-angry,<br />
+          if that makes sense.
+        </div>
+      </div>
+      <div class="card" style="--tilt: -3deg; --delay: 2.3s">
+        <img src="p5.jpg" />
+        <div class="text">
+          For a moment I wanted to press DELETE —<br />
+          because this feels like opening<br />
+          the blinds of the window I hide behind.
+        </div>
+      </div>
+      <div class="card" style="--tilt: 2deg; --delay: 2.6s">
+        <img src="p7.jpg" />
+        <div class="text">
+          But I remembered…<br />
+          it all starts with a risk.<br />
+          So here is a piece<br />
+          of the mystery you're trying to find.
+        </div>
+      </div>
+    </div>
+
+    <footer>made by Bree02</footer>
+
+    <script>
+      // Particle generation
+      const numParticles = 40;
+      for (let i = 0; i < numParticles; i++) {
+        let particle = document.createElement("div");
+        particle.classList.add("particle");
+        particle.style.width = particle.style.height =
+          Math.random() * 6 + 4 + "px";
+        particle.style.background = `rgba(255,0,255,${
+          Math.random() * 0.6 + 0.2
+        })`;
+        particle.style.top = Math.random() * 100 + "vh";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.animationDuration = Math.random() * 5 + 5 + "s";
+        document.body.appendChild(particle);
+      }
+
+      //
+    </script>
+  </body>
+</html>
